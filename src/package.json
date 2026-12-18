@@ -1,0 +1,30 @@
+{
+  "name": "electroboard",
+  "productName": "ElectroBoard",
+  "version": "0.1.0",
+  "description": "ElectroBoard desktop app",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.electroboard.app",
+    "productName": "ElectroBoard",
+    "icon": "logo.png",
+    "files": ["main.js", "scripts/**", "frontend/**", "logo.png"],
+    "win": {
+      "target": "nsis",
+      "artifactName": "ElectroBoard-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

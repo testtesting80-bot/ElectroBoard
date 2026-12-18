@@ -1,0 +1,412 @@
+/* ==================================
+ * THEME                            *
+================================== */
+
+:root {
+  --background: #7ec8ff;
+  --card: #ffffff;
+  --foreground: #1d3557;
+  --muted: #64748b;
+  --hover: rgba(29, 53, 87, 0.1);
+  --destructive: #e5484d;
+  --success: #22a06b;
+}
+
+/* ==================================
+ * BASE                             *
+================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* ==================================
+ * TITLEBAR                         *
+================================== */
+
+.titlebar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 14px;
+  background: var(--background);
+  -webkit-app-region: drag;
+}
+
+.titlebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.titlebar-controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 44px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.titlebar-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.titlebar-btn:hover {
+  background: var(--hover);
+}
+
+.titlebar-close:hover {
+  background: var(--destructive);
+  color: #fff;
+}
+
+/* ==================================
+ * CARD                             *
+================================== */
+
+.content {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0 24px 24px;
+}
+
+.card {
+  width: 100%;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(20, 60, 110, 0.18);
+}
+
+.logo {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+}
+
+.title {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ==================================
+ * BADGE                            *
+================================== */
+
+.badge {
+  margin: 12px 0 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b42318;
+  background: #fee4e2;
+  border-radius: 999px;
+}
+
+/* Large, touch-friendly layout for the electronic board.
+   Scrolls inside the card as a fallback instead of going off screen. */
+.settings-card {
+  max-height: calc(100vh - 36px - 24px);
+  padding: 24px 26px;
+  overflow-y: auto;
+}
+
+.settings-card .title {
+  margin-top: 0;
+  font-size: 26px;
+}
+
+.settings-card .subtitle {
+  font-size: 15px;
+}
+
+.settings-card .buttons {
+  margin-top: 10px;
+}
+
+.settings-card .btn {
+  padding: 16px 0;
+  font-size: 18px;
+}
+
+.settings-card .quit-link {
+  margin-top: 14px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.settings-label {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 20px;
+  color: var(--foreground);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.settings-input:focus {
+  outline: 2px solid var(--background);
+  border-color: transparent;
+}
+
+.settings-slider {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+.settings-input-small {
+  flex: 0 0 90px;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-toggle input {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+.settings-to {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.countdown {
+  margin: -8px 0 16px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.countdown.is-playing {
+  font-weight: 700;
+  color: var(--success);
+}
+
+.badge.is-on {
+  color: #067647;
+  background: #dcfae6;
+}
+
+/* ==================================
+ * BUTTONS                          *
+================================== */
+
+.buttons {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--success);
+}
+
+.btn-outline {
+  background: var(--destructive);
+}
+
+/* ==================================
+ * PIN SCREEN                       *
+================================== */
+
+.hidden {
+  display: none;
+}
+
+.logo-small {
+  width: 64px;
+  height: 64px;
+}
+
+.pin-display {
+  min-height: 44px;
+  margin: 14px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.pin-display.is-error {
+  color: var(--destructive);
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.keypad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.key {
+  height: 46px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--foreground);
+  background: #eef6ff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.key:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.key:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.key:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.key-clear {
+  color: #fff;
+  background: var(--destructive);
+}
+
+.key-enter {
+  color: #fff;
+  background: var(--success);
+}
+
+/* ==================================
+ * QUIT                             *
+================================== */
+
+.quit-link {
+  margin-top: 16px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.quit-link:hover {
+  color: var(--destructive);
+}
