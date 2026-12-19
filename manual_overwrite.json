@@ -1,0 +1,26 @@
+{
+  "overwrite": false,
+  "status": {
+    "enabled": false,
+    "disabled": false
+  },
+  "settings": {
+    "time_between": {
+      "from": 5,
+      "to": 10
+    },
+    "play_time": {
+      "from": 5,
+      "to": 10
+    },
+    "give_up": {
+      "time": 60
+    },
+    "volume": {
+      "max": 100
+    },
+    "lesson_only": {
+      "enabled": true
+    }
+  }
+}
