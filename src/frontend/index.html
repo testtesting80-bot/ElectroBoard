@@ -8,7 +8,10 @@
   </head>
   <body>
     <header class="titlebar">
-      <span class="titlebar-title">ElectroBoard</span>
+      <div class="titlebar-brand">
+        <img src="../logo.png" alt="" />
+        <span>ElectroBoard</span>
+      </div>
       <div class="titlebar-controls">
         <button class="titlebar-btn" id="minimizeButton" aria-label="Minimize">
           <svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg>
@@ -21,10 +24,13 @@
 
     <main class="content">
       <!-- Pin screen: shown first, hidden once the right pin is entered. -->
-      <section class="card" id="pinView">
-        <img class="logo logo-small" src="../logo.png" alt="ElectroBoard logo" />
-        <h1 class="title">Enter Pin</h1>
-        <p class="subtitle" id="pinMessage">Type the pin to unlock.</p>
+      <section class="view" id="pinView">
+        <div class="view-head center">
+          <img class="logo" src="../logo.png" alt="ElectroBoard logo" />
+          <h1 class="title">Enter pin</h1>
+          <p class="subtitle" id="pinMessage">Type the pin to unlock.</p>
+        </div>
+
         <div class="pin-display" id="pinDisplay"></div>
 
         <div class="keypad" id="keypad">
@@ -37,74 +43,95 @@
           <button class="key" data-key="7">7</button>
           <button class="key" data-key="8">8</button>
           <button class="key" data-key="9">9</button>
-          <button class="key key-clear" data-key="clear">C</button>
+          <button class="key key-muted" data-key="clear">Clear</button>
           <button class="key" data-key="0">0</button>
-          <button class="key key-enter" data-key="enter">OK</button>
+          <button class="key key-accent" data-key="enter">OK</button>
         </div>
       </section>
 
       <!-- Main screen: the enable / disable toggle. -->
-      <section class="card hidden" id="mainView">
-        <img class="logo" src="../logo.png" alt="ElectroBoard logo" />
-        <h1 class="title">ElectroBoard</h1>
-        <p class="subtitle">Toggle the board on or off.</p>
-        <span class="badge" id="status">Disabled</span>
-        <p class="countdown hidden" id="countdown">Next video in --:--</p>
+      <section class="view hidden" id="mainView">
+        <div class="view-head center">
+          <img class="logo" src="../logo.png" alt="ElectroBoard logo" />
+          <h1 class="title">ElectroBoard</h1>
+        </div>
+
+        <p class="notice hidden" id="overwriteNotice">Overwrite is active. No changes allowed</p>
+
+        <div class="panel status-panel">
+          <div class="status-row">
+            <span class="label">Status</span>
+            <span class="badge" id="status">Inactive</span>
+          </div>
+          <p class="countdown hidden" id="countdown">Next video in --:--</p>
+        </div>
 
         <div class="buttons">
           <button class="btn btn-primary" id="enableButton">Enable</button>
-          <button class="btn btn-outline" id="disableButton">Disable</button>
+          <button class="btn btn-secondary" id="disableButton">Disable</button>
         </div>
 
-        <button class="quit-link" id="settingsButton">Advanced settings</button>
-        <button class="quit-link" id="quitButton">Quit app</button>
+        <div class="footer-links">
+          <button class="link" id="settingsButton">Settings</button>
+          <span class="dot">·</span>
+          <button class="link link-danger" id="quitButton">Quit app</button>
+        </div>
       </section>
 
       <!-- Advanced settings: video timer controls. -->
-      <section class="card settings-card hidden" id="settingsView">
-        <h1 class="title">Advanced Settings</h1>
-        <p class="subtitle">A random value between min and max is picked each time.</p>
+      <section class="view settings-view hidden" id="settingsView">
+        <div class="view-head">
+          <button class="link back" id="settingsBackButton">‹ Back</button>
+          <h1 class="title">Settings</h1>
+          <p class="subtitle">A random value between min and max is picked each time.</p>
+        </div>
+
+        <p class="notice hidden" id="settingsNotice">Overwrite is active. No changes allowed</p>
 
         <form class="settings-form" id="settingsForm">
-          <span class="settings-label">Time between videos (minutes)</span>
-          <div class="settings-row">
-            <input class="settings-input" name="minWaitMinutes" type="number" min="0.1" step="0.1" aria-label="Min minutes" />
-            <span class="settings-to">to</span>
-            <input class="settings-input" name="maxWaitMinutes" type="number" min="0.1" step="0.1" aria-label="Max minutes" />
+          <div class="panel field">
+            <span class="label">Time between videos <em>minutes</em></span>
+            <div class="row">
+              <input class="input" name="minWaitMinutes" type="number" min="0.1" step="0.1" aria-label="Min minutes" />
+              <span class="to">to</span>
+              <input class="input" name="maxWaitMinutes" type="number" min="0.1" step="0.1" aria-label="Max minutes" />
+            </div>
           </div>
 
-          <span class="settings-label">Play time once playing (seconds)</span>
-          <div class="settings-row">
-            <input class="settings-input" name="minPlaySeconds" type="number" min="1" step="1" aria-label="Min seconds" />
-            <span class="settings-to">to</span>
-            <input class="settings-input" name="maxPlaySeconds" type="number" min="1" step="1" aria-label="Max seconds" />
+          <div class="panel field">
+            <span class="label">Play time <em>seconds</em></span>
+            <div class="row">
+              <input class="input" name="minPlaySeconds" type="number" min="1" step="1" aria-label="Min seconds" />
+              <span class="to">to</span>
+              <input class="input" name="maxPlaySeconds" type="number" min="1" step="1" aria-label="Max seconds" />
+            </div>
           </div>
 
-          <span class="settings-label">Give up if not playing after (seconds)</span>
-          <div class="settings-row">
-            <input class="settings-input" name="startTimeoutSeconds" type="number" min="5" step="1" aria-label="Start timeout" />
+          <div class="panel field">
+            <span class="label">Give up if not playing after <em>seconds</em></span>
+            <input class="input" name="startTimeoutSeconds" type="number" min="5" step="1" aria-label="Start timeout" />
           </div>
 
-          <span class="settings-label">Video volume (%), above 100 is boosted</span>
-          <div class="settings-row">
-            <input class="settings-slider" id="volumeSlider" type="range" min="0" max="500" step="1" aria-label="Volume slider" />
-            <input class="settings-input settings-input-small" name="volume" id="volumeInput" type="number" min="0" max="500" step="1" aria-label="Volume" />
+          <div class="panel field">
+            <span class="label">Volume <em>%, above 100 is boosted</em></span>
+            <div class="row">
+              <input class="slider" id="volumeSlider" type="range" min="0" max="500" step="1" aria-label="Volume slider" />
+              <input class="input input-small" name="volume" id="volumeInput" type="number" min="0" max="500" step="1" aria-label="Volume" />
+            </div>
           </div>
 
-          <label class="settings-toggle">
-            <input type="checkbox" name="useLessonTimes" />
-            <span>Only play during lesson times (times.json)</span>
+          <label class="panel switch-row">
+            <span class="label">Only play during lesson times</span>
+            <input class="switch" type="checkbox" name="useLessonTimes" />
           </label>
 
-          <p class="subtitle" id="settingsMessage"></p>
+          <p class="message" id="settingsMessage"></p>
 
           <div class="buttons">
             <button class="btn btn-primary" type="submit">Save</button>
-            <button class="btn btn-outline" type="button" id="settingsResetButton">Reset</button>
+            <button class="btn btn-secondary" type="button" id="settingsResetButton">Reset</button>
           </div>
         </form>
-
-        <button class="quit-link" id="settingsBackButton">Back</button>
       </section>
     </main>
 

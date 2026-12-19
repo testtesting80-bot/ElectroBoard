@@ -30,6 +30,8 @@ const settingsBackButton = document.getElementById("settingsBackButton");
 const settingsResetButton = document.getElementById("settingsResetButton");
 const volumeSlider = document.getElementById("volumeSlider");
 const volumeInput = document.getElementById("volumeInput");
+const overwriteNotice = document.getElementById("overwriteNotice");
+const settingsNotice = document.getElementById("settingsNotice");
 
 /* ==================================
  * STATE                            *
@@ -40,6 +42,8 @@ let isChecking = false;
 let nextVideoAt = null;
 let isWaitingForTimes = false;
 let isVideoPlaying = false;
+let isLocked = false;
+let lastEnabled = false;
 
 /* ==================================
  * PIN SCREEN                       *
@@ -197,9 +201,11 @@ function unlockApp() {
  * @returns {void}
  */
 function render(isEnabled) {
-  enableButton.disabled = isEnabled;
-  disableButton.disabled = !isEnabled;
-  statusLabel.textContent = isEnabled ? "Enabled" : "Disabled";
+  lastEnabled = isEnabled;
+  // Nothing can be toggled here while the online overwrite is in control.
+  enableButton.disabled = isLocked || isEnabled;
+  disableButton.disabled = isLocked || !isEnabled;
+  statusLabel.textContent = isEnabled ? "Active" : "Inactive";
   statusLabel.classList.toggle("is-on", isEnabled);
 }
 
@@ -350,3 +356,26 @@ window.electroBoard.onLock(lockApp);
 window.electroBoard.onVideoSchedule(setNextVideo);
 window.electroBoard.getNextVideo().then(setNextVideo);
 setInterval(renderCountdown, 1000);
+
+/**
+ * Locks every control while the online overwrite is in control.
+ *
+ * @param {boolean} locked - Whether the overwrite is active.
+ * @returns {void}
+ */
+function setLocked(locked) {
+  isLocked = Boolean(locked);
+  overwriteNotice.classList.toggle("hidden", !isLocked);
+  settingsNotice.classList.toggle("hidden", !isLocked);
+  for (const element of settingsForm.elements) element.disabled = isLocked;
+  if (isLocked) settingsMessage.textContent = "";
+  render(lastEnabled);
+}
+
+// Settings, on/off or the lock changed from manual_overwrite.json online.
+window.electroBoard.onRemoteApplied(({ isEnabled, settings, locked }) => {
+  setLocked(locked);
+  render(isEnabled);
+  if (!settingsView.classList.contains("hidden")) fillSettingsForm(settings);
+});
+window.electroBoard.isOverwriteActive().then(setLocked);

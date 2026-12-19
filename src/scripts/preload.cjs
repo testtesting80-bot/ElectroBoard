@@ -20,5 +20,7 @@ contextBridge.exposeInMainWorld("electroBoard", {
   getVideoSettings: () => ipcRenderer.invoke("videos:getSettings"),
   setVideoSettings: (input) => ipcRenderer.invoke("videos:setSettings", input),
   getDefaultVideoSettings: () => ipcRenderer.invoke("videos:defaultSettings"),
+  isOverwriteActive: () => ipcRenderer.invoke("remote:get"),
+  onRemoteApplied: (callback) => ipcRenderer.on("remote:applied", (event, data) => callback(data)),
   quit: () => ipcRenderer.send("app:quit"),
 });

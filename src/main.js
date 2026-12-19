@@ -11,6 +11,8 @@ import { registerQuitHandlers } from "./scripts/quit.js";
 import { createTray } from "./scripts/tray.js";
 import { enableLaunchOnStartup, wasLaunchedHidden } from "./scripts/startup.js";
 import { startUpdateChecks } from "./scripts/updater.js";
+import { startRemoteSync } from "./scripts/remote.js";
+import { startUninstallChecks } from "./scripts/uninstall.js";
 
 /* ==================================
  * RENDERING                        *
@@ -66,6 +68,8 @@ app.whenReady().then(() => {
   if (!wasLaunchedHidden()) mainWindow.show();
 
   startUpdateChecks();
+  startRemoteSync();
+  startUninstallChecks();
 });
 
 app.on("second-instance", showWindow);
