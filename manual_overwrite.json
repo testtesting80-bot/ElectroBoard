@@ -1,8 +1,8 @@
 {
-  "overwrite": true,
+  "overwrite": false,
   "status": {
     "enabled": false,
-    "disabled": true
+    "disabled": false
   },
   "settings": {
     "time_between": {
