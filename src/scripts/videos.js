@@ -5,6 +5,8 @@
 import { app, BrowserWindow } from "electron";
 import fs from "node:fs";
 import path from "node:path";
+import { applySystemVolume } from "./systemVolume.js";
+import { showHint, hideHint, HINT_LEAD_MS } from "./hint.js";
 
 /* ==================================
  * CONSTANTS                        *
@@ -101,6 +103,7 @@ function isPlayingScript(volume) {
 ================================== */
 
 let nextTimer = null;
+let hintTimer = null;
 let closeTimer = null;
 let playerWindow = null;
 let nextPlayAt = null;
@@ -387,6 +390,8 @@ async function playRandomVideo() {
   const { startTimeoutSeconds, minPlaySeconds, maxPlaySeconds, volume } = getVideoSettings();
 
   closePlayer();
+  // Make sure Windows itself isn't muted or turned down.
+  applySystemVolume(volume);
   const window = new BrowserWindow({
     // Never put on screen: offscreen rendering draws the page into memory
     // instead of a real window, so nothing can flash or cover a presentation.
@@ -455,6 +460,7 @@ async function playRandomVideo() {
  */
 async function scheduleNext() {
   clearTimeout(nextTimer);
+  clearTimeout(hintTimer);
   // Mark as running straight away so stop/start checks work during the await.
   nextTimer = setTimeout(() => {}, 0);
   const token = nextTimer;
@@ -473,6 +479,10 @@ async function scheduleNext() {
 
   nextPlayAt = playAt;
   isWaitingForTimes = false;
+  // Show the 3, 2, 1 hint in the screen corner just before the video starts.
+  hintTimer = setTimeout(() => {
+    if (nextTimer !== null && isAllowedNow()) showHint();
+  }, Math.max(0, playAt - Date.now() - HINT_LEAD_MS));
   nextTimer = setTimeout(async () => {
     if (isAllowedNow()) await playRandomVideo();
     if (nextTimer !== null) scheduleNext();
@@ -498,6 +508,8 @@ export function startVideos() {
  */
 export function stopVideos() {
   clearTimeout(nextTimer);
+  clearTimeout(hintTimer);
+  hideHint();
   nextTimer = null;
   nextPlayAt = null;
   closePlayer();

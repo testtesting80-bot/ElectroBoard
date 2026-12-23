@@ -553,3 +553,17 @@ input:focus-visible {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* ==================================
+ * VERSION TAG                      *
+================================== */
+
+.version {
+  margin-top: 4px;
+  padding: 3px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--foreground);
+  background: var(--muted-bg);
+  border-radius: 999px;
+}

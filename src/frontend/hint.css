@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+.bubble {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(126, 200, 255, 0.6);
+  border-radius: 50%;
+  animation: bubble 3.6s ease forwards;
+}
+
+.num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: rgba(29, 53, 87, 0.65);
+  opacity: 0;
+  animation: tick 1s ease forwards;
+}
+
+.n3 { animation-delay: 0s; }
+.n2 { animation-delay: 1s; }
+.n1 { animation-delay: 2s; color: rgba(34, 160, 107, 0.75); }
+
+/* Each number pops in, holds, then fades and shrinks away. */
+@keyframes tick {
+  0% { opacity: 0; transform: scale(1.4); }
+  15% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+/* The bubble fades in, then smoothly fades out after "1". */
+@keyframes bubble {
+  0% { opacity: 0; transform: scale(0.8); }
+  8% { opacity: 0.85; transform: scale(1); }
+  80% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}

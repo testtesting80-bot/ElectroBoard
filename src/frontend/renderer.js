@@ -379,3 +379,8 @@ window.electroBoard.onRemoteApplied(({ isEnabled, settings, locked }) => {
   if (!settingsView.classList.contains("hidden")) fillSettingsForm(settings);
 });
 window.electroBoard.isOverwriteActive().then(setLocked);
+
+// Version tag on the home screen.
+window.electroBoard.getVersion().then((version) => {
+  document.getElementById("versionLabel").textContent = `v${version}`;
+});

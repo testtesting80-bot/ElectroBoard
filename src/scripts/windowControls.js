@@ -2,7 +2,7 @@
  * IMPORTS                          *
 ================================== */
 
-import { BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 
 /* ==================================
  * WINDOW CONTROLS                  *
@@ -38,4 +38,5 @@ function applyWindowAction(event, action) {
  */
 export function registerWindowControlHandlers() {
   ipcMain.on("window:action", applyWindowAction);
+  ipcMain.handle("app:version", () => app.getVersion());
 }
